@@ -1,3 +1,12 @@
+import logging
+from typing import Dict
+
+import pandas as pd
+
+from aurora_solution.const import CustomerColumn, ProductColumn, PurchaseColumn, TableName
+from .const import JoinHow, MergeSuffix
+
+
 def _merge_invoice_with_purchases(invoice_items: pd.DataFrame, purchases: pd.DataFrame) -> pd.DataFrame:
     """Joins invoice items with purchases on invoice/product/quantity.
 
